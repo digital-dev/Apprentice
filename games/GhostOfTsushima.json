@@ -1,0 +1,503 @@
+{
+  "schema": 2,
+  "exe": "GhostOfTsushima",
+  "modules": {
+    "GhostOfTsushima.exe": {
+      "size": 58359808,
+      "timestamp": 1794302536,
+      "version": "1053.9.1110.1020"
+    }
+  },
+  "cheats": [
+    {
+      "kind": "patch",
+      "mode": "capture",
+      "id": "got-capture-progress",
+      "name": "Capture: Progress counters (skill points)",
+      "originalBytes": "428b8481b40c0000",
+      "length": 8,
+      "signature": "42 8b 84 81 b4 0c 00 00 ?? 85 ?? 74 ?? ?? 03 ?? ?? ?? ?? ?? 00 c3",
+      "signatureOffset": 0,
+      "moduleName": "GhostOfTsushima.exe",
+      "moduleOffset": "0x6ca65a",
+      "baseRegister": "rcx",
+      "internal": true
+    },
+    {
+      "kind": "patch",
+      "mode": "capture",
+      "id": "got-capture-xp",
+      "name": "Capture: XP counters",
+      "originalBytes": "43019ca7b40c0000",
+      "length": 8,
+      "signature": "43 01 9c a7 ?? ?? 00 00 ?? 8d ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? e8",
+      "signatureOffset": 0,
+      "moduleName": "GhostOfTsushima.exe",
+      "moduleOffset": "0x6bcb73",
+      "baseRegister": "r15",
+      "internal": true
+    },
+    {
+      "kind": "patch",
+      "mode": "capture",
+      "id": "got-capture-stance",
+      "name": "Capture: Stance table",
+      "originalBytes": "418b54b620",
+      "length": 5,
+      "signature": "41 8b 54 b6 20 ?? 8d",
+      "signatureOffset": 0,
+      "moduleName": "GhostOfTsushima.exe",
+      "moduleOffset": "0x519083",
+      "baseRegister": "r14",
+      "internal": true
+    },
+    {
+      "kind": "patch",
+      "mode": "capture",
+      "id": "got-capture-ghost-stance",
+      "name": "Capture: Ghost stance gauge",
+      "originalBytes": "8b40044883c420",
+      "length": 7,
+      "signature": "84 c0 74 ?? 48 8d 0d ?? ?? ?? ?? e8 ?? ?? ?? ?? 8b 40 04 48 83 c4 20 ?? c3",
+      "signatureOffset": 16,
+      "moduleName": "GhostOfTsushima.exe",
+      "moduleOffset": "0xb5bfe6",
+      "baseRegister": "rax",
+      "internal": true
+    },
+    {
+      "kind": "patch",
+      "mode": "capture",
+      "id": "got-capture-waypoint",
+      "name": "Capture: Waypoint holder",
+      "originalBytes": "488b8bd0000000",
+      "length": 7,
+      "signature": "48 8b 8b ?? ?? 00 00 48 85 c9 0f 84 ?? ?? 00 00 ?? 39 ?? ?? ?? 00 00 0f 84 ?? ?? 00 00 ?? 38 ?? ?? ?? 00 00",
+      "signatureOffset": 0,
+      "moduleName": "GhostOfTsushima.exe",
+      "moduleOffset": "0x96859c",
+      "baseRegister": "rbx",
+      "internal": true
+    },
+    {
+      "id": "got-fog-of-war",
+      "name": "Reveal Fog of War (map reveal stat)",
+      "dataType": "float",
+      "mode": "freeze",
+      "targets": [
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x34dbc30",
+          "offsets": [
+            "0x44ac"
+          ],
+          "dataType": "float"
+        }
+      ],
+      "value": 550,
+      "offValue": 0
+    },
+    {
+      "id": "got-unlimited-health",
+      "name": "Unlimited Health",
+      "dataType": "float",
+      "mode": "freeze",
+      "targets": [
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x34dbc30",
+          "offsets": [
+            "0x1974"
+          ],
+          "dataType": "float"
+        }
+      ],
+      "value": 9999999
+    },
+    {
+      "id": "got-player-size",
+      "name": "Player Size (2x)",
+      "dataType": "float",
+      "mode": "freeze",
+      "targets": [
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x34dbc30",
+          "offsets": [
+            "0x100"
+          ],
+          "dataType": "float"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x34dbc30",
+          "offsets": [
+            "0x104"
+          ],
+          "dataType": "float"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x34dbc30",
+          "offsets": [
+            "0x108"
+          ],
+          "dataType": "float"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x34dbc30",
+          "offsets": [
+            "0x10c"
+          ],
+          "dataType": "float"
+        }
+      ],
+      "value": 2,
+      "offValue": 1
+    },
+    {
+      "id": "got-skill-points",
+      "name": "Unlimited Skill Points",
+      "dataType": "int32",
+      "mode": "freeze",
+      "targets": [
+        {
+          "kind": "anchor",
+          "patchId": "got-capture-progress",
+          "offset": "0xcbc",
+          "dataType": "int32"
+        }
+      ],
+      "value": 999999
+    },
+    {
+      "id": "got-stances",
+      "name": "Fast Unlock Stances (stance 8 progress)",
+      "dataType": "int32",
+      "mode": "freeze",
+      "targets": [
+        {
+          "kind": "anchor",
+          "patchId": "got-capture-stance",
+          "offset": "0x40",
+          "dataType": "int32"
+        }
+      ],
+      "value": 9999
+    },
+    {
+      "id": "got-ghost-stance-gauge",
+      "name": "Max Ghost Stance Gauge",
+      "dataType": "int32",
+      "mode": "freeze",
+      "targets": [
+        {
+          "kind": "anchor",
+          "patchId": "got-capture-ghost-stance",
+          "offset": "0x4",
+          "dataType": "int32"
+        }
+      ],
+      "value": 99
+    },
+    {
+      "kind": "patch",
+      "mode": "replace",
+      "id": "got-stealth",
+      "name": "Stealth Mode",
+      "originalBytes": "0f84c8010000",
+      "length": 6,
+      "signature": "0f 84 ?? ?? 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 8b ?? ?? ?? ?? 83 ?? 01 74 ?? ?? 83 ?? 01 74",
+      "signatureOffset": 0,
+      "moduleName": "GhostOfTsushima.exe",
+      "moduleOffset": "0x956b60",
+      "replacementBytes": "90e9c8010000",
+      "notes": "Turns the jz at the head of the awareness routine into an unconditional jmp to the same target. Ported from the FLiNG 'Ghost of Tsushima v1.0 Plus 33' trainer's embedded CE script. Untested in-game."
+    },
+    {
+      "kind": "patch",
+      "mode": "replace",
+      "id": "got-no-detection",
+      "name": "No Detection Meter",
+      "originalBytes": "0f84a0000000",
+      "length": 6,
+      "signature": "0f 84 ?? ?? 00 00 83 ?? 02 0f 85 ?? ?? 00 00 ?? ?? ?? ?? ?? e8 ?? ?? ?? ?? 84 c0 74",
+      "signatureOffset": 0,
+      "moduleName": "GhostOfTsushima.exe",
+      "moduleOffset": "0x9593f0",
+      "replacementBytes": "90e9a0000000",
+      "notes": "Turns the jz before the 'cmp eax,2' detection-state check into an unconditional jmp to the same target. Ported from the FLiNG 'Ghost of Tsushima v1.0 Plus 33' trainer's embedded CE script. Untested in-game."
+    },
+    {
+      "kind": "script",
+      "id": "got-add-xp",
+      "name": "Add 100000 XP",
+      "anchors": [
+        {
+          "name": "xp",
+          "patchId": "got-capture-xp"
+        }
+      ],
+      "enableScript": "local base = tonumber(state.xp)\nif base == nil then\n  error(\"XP struct not resolved yet -- gain a little XP first so the game touches it\")\nend\nlocal xp = readInt32(base + 0xcb4)\nwriteInt32(base + 0xcb4, xp + 100000)\nprint(\"xp \" .. xp .. \" -> \" .. (xp + 100000))",
+      "disableScript": "local base = tonumber(state.xp)\nif base == nil then\n  error(\"XP struct not resolved yet -- gain a little XP first so the game touches it\")\nend\nlocal xp = readInt32(base + 0xcb4)\nwriteInt32(base + 0xcb4, xp + 100000)\nprint(\"xp \" .. xp .. \" -> \" .. (xp + 100000))"
+    },
+    {
+      "kind": "script",
+      "id": "got-teleport-marker",
+      "name": "Teleport: toggle ON saves position, OFF returns to it",
+      "anchors": [],
+      "enableScript": "local p = resolvePointer(\"GhostOfTsushima.exe\", {0x34dbc30, 0x0})\nif p == nil or p == 0 then error(\"player pointer not available -- load into the world first\") end\nstate.sx = readFloat(p + 0x120)\nstate.sy = readFloat(p + 0x124)\nstate.sz = readFloat(p + 0x128)\nprint(\"saved \" .. state.sx .. \", \" .. state.sy .. \", \" .. state.sz)",
+      "disableScript": "local p = resolvePointer(\"GhostOfTsushima.exe\", {0x34dbc30, 0x0})\nif p == nil or p == 0 then error(\"player pointer not available -- load into the world first\") end\nif state.sx == nil then error(\"no saved position -- toggle on first\") end\nwriteFloat(p + 0x120, state.sx)\nwriteFloat(p + 0x124, state.sy)\nwriteFloat(p + 0x128, state.sz)\nprint(\"teleported\")"
+    },
+    {
+      "kind": "script",
+      "id": "got-teleport-waypoint",
+      "name": "Teleport to Waypoint",
+      "anchors": [
+        {
+          "name": "wp",
+          "patchId": "got-capture-waypoint"
+        }
+      ],
+      "enableScript": "local p = resolvePointer(\"GhostOfTsushima.exe\", {0x34dbc30, 0x0})\nif p == nil or p == 0 then error(\"player pointer not available -- load into the world first\") end\nlocal w = tonumber(state.wp)\nif w == nil then error(\"waypoint not resolved yet -- set a map waypoint and open the map\") end\nlocal h = readInt64(w + 0xd0)\nif h == nil or h == 0 then error(\"no waypoint set\") end\nwriteFloat(p + 0x120, readFloat(h + 0x120))\nwriteFloat(p + 0x124, readFloat(h + 0x124))\nwriteFloat(p + 0x128, readFloat(h + 0x128) + 100)\nprint(\"teleported to waypoint\")",
+      "disableScript": "print(\"nothing to undo\")"
+    },
+    {
+      "id": "got-bow-ammo",
+      "name": "Unlimited Bow Ammo",
+      "dataType": "int32",
+      "mode": "freeze",
+      "targets": [
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f08",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f0c",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f10",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f18",
+          "offsets": [],
+          "dataType": "int32"
+        }
+      ],
+      "value": 99
+    },
+    {
+      "id": "got-blowgun-ammo",
+      "name": "Unlimited Blowgun Ammo",
+      "dataType": "int32",
+      "mode": "freeze",
+      "targets": [
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f24",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f2c",
+          "offsets": [],
+          "dataType": "int32"
+        }
+      ],
+      "value": 99
+    },
+    {
+      "id": "got-throwables",
+      "name": "Unlimited Throwables",
+      "dataType": "int32",
+      "mode": "freeze",
+      "targets": [
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f34",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f38",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f3c",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f44",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f48",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f4c",
+          "offsets": [],
+          "dataType": "int32"
+        }
+      ],
+      "value": 99
+    },
+    {
+      "id": "got-incendiary-oil",
+      "name": "Unlimited Incendiary Oil",
+      "dataType": "int32",
+      "mode": "freeze",
+      "targets": [
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f50",
+          "offsets": [],
+          "dataType": "int32"
+        }
+      ],
+      "value": 99
+    },
+    {
+      "id": "got-unlimited-wood",
+      "name": "Unlimited Wood",
+      "dataType": "int32",
+      "mode": "freeze",
+      "targets": [
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f54",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5fa8",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5fac",
+          "offsets": [],
+          "dataType": "int32"
+        }
+      ],
+      "value": 999
+    },
+    {
+      "id": "got-unlimited-metal",
+      "name": "Unlimited Metal",
+      "dataType": "int32",
+      "mode": "freeze",
+      "targets": [
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f60",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f84",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f80",
+          "offsets": [],
+          "dataType": "int32"
+        }
+      ],
+      "value": 999
+    },
+    {
+      "id": "got-unlimited-cloth",
+      "name": "Unlimited Cloth",
+      "dataType": "int32",
+      "mode": "freeze",
+      "targets": [
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5f9c",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5fa0",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5fa4",
+          "offsets": [],
+          "dataType": "int32"
+        }
+      ],
+      "value": 999
+    },
+    {
+      "id": "got-unlimited-trade",
+      "name": "Unlimited Trade Goods",
+      "dataType": "int32",
+      "mode": "freeze",
+      "targets": [
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5fb0",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5fb8",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5fb4",
+          "offsets": [],
+          "dataType": "int32"
+        },
+        {
+          "moduleName": "GhostOfTsushima.exe",
+          "baseOffset": "0x1cf5fc4",
+          "offsets": [],
+          "dataType": "int32"
+        }
+      ],
+      "value": 1000
+    },
+    {
+      "kind": "script",
+      "id": "got-full-heal",
+      "name": "Full Heal (health = max)",
+      "anchors": [],
+      "enableScript": "local p = resolvePointer(\"GhostOfTsushima.exe\", {0x34dbc30, 0x0})\nif p == nil or p == 0 then error(\"player pointer not available -- load into the world first\") end\nlocal mx = readFloat(p + 0x1970)\nif mx == nil or mx <= 0 then error(\"max health not readable\") end\nwriteFloat(p + 0x1974, mx)\nprint(\"health -> \" .. mx)",
+      "disableScript": "local p = resolvePointer(\"GhostOfTsushima.exe\", {0x34dbc30, 0x0})\nif p == nil or p == 0 then error(\"player pointer not available -- load into the world first\") end\nlocal mx = readFloat(p + 0x1970)\nif mx == nil or mx <= 0 then error(\"max health not readable\") end\nwriteFloat(p + 0x1974, mx)\nprint(\"health -> \" .. mx)"
+    }
+  ]
+}
